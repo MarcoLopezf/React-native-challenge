@@ -8,9 +8,10 @@ interface TaskListProps {
     tasks: Task[];
     onComplete: (id: string) => void;
     onDelete: (id: string) => void;
+    onPress?: (id: string) => void;
 }
 
-const TaskList = ({ tasks, onComplete, onDelete }: TaskListProps): React.JSX.Element => {
+const TaskList = ({ tasks, onComplete, onDelete, onPress }: TaskListProps): React.JSX.Element => {
     return (
         <View style={styles.container}>
             <FlatList
@@ -22,6 +23,7 @@ const TaskList = ({ tasks, onComplete, onDelete }: TaskListProps): React.JSX.Ele
                         task={item}
                         onComplete={onComplete}
                         onDelete={onDelete}
+                        onPress={onPress}
                     />
                 )}
                 ListEmptyComponent={
@@ -31,6 +33,18 @@ const TaskList = ({ tasks, onComplete, onDelete }: TaskListProps): React.JSX.Ele
                         </Text>
                     </View>
                 }
+
+                removeClippedSubviews={true}
+                // maxToRenderPerBatch: how many items to render in each incremental
+                // batch. Higher = faster scroll fill, but heavier per frame.
+                maxToRenderPerBatch={10}
+                // windowSize: the number of viewport-heights to render above and below
+                // the visible area. 10 means ~5 screens above + 5 below. Balances
+                // memory usage vs. blank-space-while-scrolling.
+                windowSize={10}
+                // initialNumToRender: how many items to render on first paint.
+                // Keeps the initial mount fast by not rendering the full list.
+                initialNumToRender={10}
             />
         </View>
     );

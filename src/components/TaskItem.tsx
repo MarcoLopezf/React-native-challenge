@@ -7,11 +7,21 @@ interface TaskItemProps {
     task: Task;
     onComplete: (id: string) => void;
     onDelete: (id: string) => void;
+    onPress?: (id: string) => void;
 }
 
-const TaskItem = ({ task, onComplete, onDelete }: TaskItemProps): React.JSX.Element => {
+// React.memo is a higher-order component that memoizes the rendered output.
+// It does a shallow comparison of props — if none of them changed, React skips
+// re-rendering this component entirely. This is especially important in lists
+// where the parent re-renders but individual items haven't changed.
+const TaskItem = React.memo(({ task, onComplete, onDelete, onPress }: TaskItemProps): React.JSX.Element => {
     return (
-        <View style={styles.card}>
+        <TouchableOpacity
+            style={styles.card}
+            onPress={onPress ? () => onPress(task.id) : undefined}
+            // Disable touch feedback when no onPress handler is provided
+            activeOpacity={onPress ? 0.7 : 1}
+        >
             {/* Conditional style array: applies line-through when task is completed */}
             <Text
                 style={[
@@ -39,9 +49,9 @@ const TaskItem = ({ task, onComplete, onDelete }: TaskItemProps): React.JSX.Elem
                     <Text style={styles.buttonText}>Delete</Text>
                 </TouchableOpacity>
             </View>
-        </View>
+        </TouchableOpacity>
     );
-};
+});
 
 const styles = StyleSheet.create({
     card: {
